@@ -9,6 +9,7 @@ differ, then you may need to edit your config.xml manually.
 version. 
 * If you use a different mirror or version you'll need to change the wget commend below. Change "theuser" below to your user name.
 * If your installation isn't working and you're getting funny "null"s in your paths try opening permissions on your `$SIGMA_HOME`, `$CATALINA_HOME` and `$SIGMA_SRC` directories.
+* On some linux installations, the "ant install" and "ant" will not handle the home character '~' properly. Recommend using $HOME instead.
 
 ## AWS/Vagrant Notes
 On AWS it helps to be reminded of which server you're on.  I use machine size as a reminder with
