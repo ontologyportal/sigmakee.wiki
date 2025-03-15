@@ -2,7 +2,7 @@
 
 ## Installation Instructions
 ### Recommended Methods
-* [Linux installation](https://github.com/ontologyportal/sigmakee/wiki/Linux)
+* [Linux installation](https://github.com/ontologyportal/sigmakee/wiki/Linux-installation)
 * [MacOS installation](https://github.com/ontologyportal/sigmakee/wiki/MacOS-installation)
 * [Windows installation](https://github.com/ontologyportal/sigmakee/wiki/Windows-installation)
 
