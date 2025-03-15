@@ -18,8 +18,8 @@ If it does not, change to bash using the following.
 chsh -s /bin/bash
 ```
 
-## Separate User Account (if desired)
-If you want to install Sigma in a separate user account, create a new user (theuser):
+## Create separate User Account (optional)
+Though not necessary, if you want to install Sigma in a separate user account, create a new user (theuser):
 
 create user theuser
 ```sh
