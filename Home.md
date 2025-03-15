@@ -13,4 +13,5 @@
 
 ## Miscellaneous
 * [Optional Vampire manual installation](https://github.com/ontologyportal/sigmakee/wiki/Vampire-installation)
+* [Common problems with installation](https://github.com/ontologyportal/sigmakee/wiki/Common-problems-with-installation)
 
