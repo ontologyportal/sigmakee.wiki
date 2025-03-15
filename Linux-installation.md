@@ -2,6 +2,15 @@
 
 [Other ways to install Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
 
+# Overview
+These installation steps will create three folders in your $HOME directory:
+
+* .sigmakee - used to store local data files.
+* Programs - location of various ancillary applications.
+* Workspace - where code repositories are stored and compiled.
+
+Note: If you do not want to install in the $HOME directory, during the install process, set the desired install location with the following environment variables: $SIGMA_HOME, $ONTOLOGYPORTAL_GIT, and $CATALINA_HOME. Then do a manual install, rather than using the script.
+
 # System preparation on Linux
 
 Make sure that throughout the commands below that you replace "theuser" with your desired user name.
@@ -89,41 +98,14 @@ Update apt-get
 sudo add-apt-repository universe
 sudo apt-get update
 ```
-
-may need to create a .bashrc
-```sh
-touch .bashrc
+### Java Installation
+The following will install the default version of Java.
 ```
-handy to add stuff to .bashrc
-```sh
-echo "alias dir='ls --color=auto --format=vertical -la'" >> .bashrc
-echo "export HISTSIZE=10000 HISTFILESIZE=100000" >> .bashrc
-echo "export JAVA_HOME=/home/theuser/Programs/jdk-23" >> .bashrc
+sudo apt-get install default-jdk
 ```
 
-mandatory additions to .bashrc
-NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git repos.
-      ~/workspace is the recommendation
-```sh
-echo "export SIGMA_HOME=~/.sigmakee" >> .bashrc
-echo "export ONTOLOGYPORTAL_GIT=~/workspace" >> .bashrc
-echo "export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee" >> .bashrc
-echo "export CATALINA_OPTS=$CATALINA_OPTS -Xmx10g -Xss1m" >> .bashrc
-echo "export CATALINA_HOME=~/Programs/apache-tomcat-9.0.97" >> .bashrc
-echo "export PATH=$CATALINA_HOME/bin:$PATH" >> .bashrc
-echo "export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*" >> .bashrc
-```
-
-load the definitions into your environment
-```sh
-source .bashrc
-```
-
-then you can add the last one
-```sh
-echo "export PATH=$PATH:$JAVA_HOME/bin" >> .bashrc
-source .bashrc
-```
+#### Alternate Local Java Installation
+If you need multiple versions of Java on your machine, or if your default is lower than version 21, or do not want the default for whatever other reason, follow these steps to install Java in a local folder.
 
 ```sh
 mkdir /home/theuser/Programs
@@ -148,45 +130,46 @@ sudo update-alternatives --install "/usr/bin/java" "java" "/home/theuser/Program
 sudo update-alternatives --set java /home/theuser/Programs/jdk-23/bin/java
 ```
 
+
+then you can add the last one
+```sh
+echo "export JAVA_HOME=/home/theuser/Programs/jdk-23" >> .bashrc
+echo "export PATH=$PATH:$JAVA_HOME/bin" >> .bashrc
+source .bashrc
+```
+
+### Java verification - Important
 Verify that it's installed correctly with
 
 ```sh
 java -version
+javac -version
 ```
-You should see something like -
+You should see something like:
 
 ```
-openjdk version "23" 2024-09-17
-OpenJDK Runtime Environment (build 23+37-2369)
-OpenJDK 64-Bit Server VM (build 23+37-2369, mixed mode, sharing)
+openjdk version "21.0.6" 2025-01-21
+OpenJDK Runtime Environment (build 21.0.6+7-Ubuntu-124.04.1)
+OpenJDK 64-Bit Server VM (build 21.0.6+7-Ubuntu-124.04.1, mixed mode, sharing)
+javac 21.0.6
 ```
 
-Verify that you see the same Java version when you startup Apache Tomcat that you do when you\
-run java -version . It's also a good idea to run javac -version to verify that you have installed\
-the full JDK and not just te JRE.
 
-On AWS it helps to be reminded of which server you're on.  I use machine size as a reminder with
-
+## .bashrc environment variables
+If you do not have a $HOME/.bashrc file, create one with:
 ```sh
-export HOST_TYPE=`curl http://169.254.169.254/latest/meta-data/instance-type`
-PS1="$HOST_TYPE:"PS1
+touch .bashrc
 ```
-or on Vagrant, something like
-
+handy to add stuff to .bashrc
 ```sh
-PS1=Vagrant:$PS1
+echo "alias dir='ls --color=auto --format=vertical -la'" >> .bashrc
+echo "export HISTSIZE=10000 HISTFILESIZE=100000" >> .bashrc
 ```
 
-## Linux Installation
-
-First, comply with System preparation on Linux above
-
-Clone SigmaKEE. First, ensure the below exports are contained in your ~/.bashrc.
-If not, then perform the exports before cloning SigmaKEE.
+mandatory additions to .bashrc
 NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git repos.
-      ~/workspace is just a default suggestion
+      ~/workspace is the recommendation
 ```sh
-cd ~
 echo "export SIGMA_HOME=~/.sigmakee" >> .bashrc
 echo "export ONTOLOGYPORTAL_GIT=~/workspace" >> .bashrc
 echo "export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee" >> .bashrc
@@ -194,13 +177,25 @@ echo "export CATALINA_OPTS=$CATALINA_OPTS -Xmx10g -Xss1m" >> .bashrc
 echo "export CATALINA_HOME=~/Programs/apache-tomcat-9.0.97" >> .bashrc
 echo "export PATH=$CATALINA_HOME/bin:$PATH" >> .bashrc
 echo "export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*" >> .bashrc
+```
+
+Restart your command line interface, or load the new settings into your environment
+```sh
 source .bashrc
+```
+
+# Linux Installation
+First, comply with System preparation on Linux above.
+
+## Script install (recommended)
+Clone SigmaKEE.
+```sh
+cd ~
 mkdir workspace
 cd workspace
 git clone https://github.com/ontologyportal/sigmakee
 ```
 
-Then,
 ```sh
 cd sigmakee
 ant install
@@ -212,8 +207,8 @@ To keep this repository updated
 ant update.sigmakee
 ```
 
-The following steps are now legacy. The call to ant install above will perform\
-these steps more efficiently.
+## Manual install
+The following steps are now legacy. The call to ant install above will perform these steps more efficiently, and also install Vampire.
 
 ```sh
 cd ~
@@ -243,6 +238,12 @@ cp -R ~/workspace/sumo/* KBs
 me="$(whoami)"
 cp ~/workspace/sigmakee/config.xml ~/.sigmakee/KBs
 sed -i "s/theuser/$me/g" KBs/config.xml
+sed -i "s/theuser/$me/g" ~/workspace/sigmakee/config.xml
+sed -i "s/theuser/$me/g" ~/workspace/sigmakee/test/unit/java/resources/config_all.xml
+sed -i "s/theuser/$me/g" ~/workspace/sigmakee/test/unit/java/resources/config_topAndMid.xml
+sed -i "s/theuser/$me/g" ~/workspace/sigmakee/test/integration/java/resources/config_all.xml
+sed -i "s/theuser/$me/g" ~/workspace/sigmakee/test/integration/java/resources/config_topAndMid.xml
+sed -i "s/theuser/$me/g" ~/workspace/sigmakee/test/integration/java/resources/config_topOnly.xml
 cd ~/Programs
 gunzip WordNet-3.0.tar.gz
 tar -xvf WordNet-3.0.tar
@@ -251,31 +252,20 @@ cd ~/Programs/E
 ./configure
 make
 make install
-cd ~
-echo "export SIGMA_HOME=~/.sigmakee" >> .bashrc
-echo "export ONTOLOGYPORTAL_GIT=~/workspace" >> .bashrc
-echo "export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee" >> .bashrc
-echo "export CATALINA_OPTS=\"$CATALINA_OPTS -Xmx10g -Xss1m\"" >> .bashrc
-echo "export CATALINA_HOME=~/Programs/apache-tomcat-9.0.97" >> .bashrc
-echo "export PATH=$CATALINA_HOME/bin:$PATH" >> .bashrc
-echo "export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*" >> .bashrc
-source .bashrc
 cd ~/workspace/sigmakee
 ant
 ```
-End legacy Linux install
 
-To test run
+
+
+## Test run from command line
+To test building the knowledge base and loading it into memory:
 
 ```sh
-java -Xmx10g -Xss1m -cp $SIGMA_CP \
-    com.articulate.sigma.KB -c Object Transaction
-```
-If you want to monitor the server's condition and if it started successfully you can run:
-```sh
-tail -f $CATALINA_HOME/logs/catalina.out
+java -Xmx10g -Xss1m -cp $SIGMA_CP com.articulate.sigma.KB -c Object Transaction
 ```
 
+# Running Sigma
 To start Tomcat, execute:
 ```sh
 $CATALINA_HOME/bin/startup.sh
@@ -286,12 +276,12 @@ startup.sh
 ```
 since $CATALINA_HOME/bin is on your PATH
 
+Verify that you see the same Java version when you startup Apache Tomcat that you do when you run java -version. 
+
 Point your browser at http://localhost:8080/sigma/login.html\
 Default credentials are: admin/admin
 
-Debugging
+### Debugging tips
 
-- If login.html redirects you to init.jsp that means the system is still initializing.
-Wait a minute or two and try again.
-- If you get an initial login error, try turning off your network card and try again.
-Some intranets block server requests that are not recognized.
+- If login.html redirects you to init.jsp that means the system is still initializing. Wait a minute or two and try again.
+- If you get an initial login error, try turning off your network card and try again. Some intranets block server requests that are not recognized.
