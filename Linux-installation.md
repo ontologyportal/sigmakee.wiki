@@ -122,8 +122,7 @@ wget https://download.java.net/java/GA/jdk23/3c5b90190c68498b986a97f276efd28a/37
   gunzip openjdk-23_linux-x64_bin.tar.gz
 ```
 
-Copy the download link into this command.  Then you need two commands to install\
-the new Java (check that the paths conform to the java version you downloaded)
+Copy the download link into this command.  Then you need two commands to install the new Java (check that the paths conform to the java version you downloaded)
 
 ```sh
 sudo update-alternatives --install "/usr/bin/java" "java" "/home/theuser/Programs/jdk-23/bin/java" 1
@@ -278,7 +277,7 @@ since $CATALINA_HOME/bin is on your PATH
 
 Verify that you see the same Java version when you startup Apache Tomcat that you do when you run java -version. 
 
-Point your browser at http://localhost:8080/sigma/login.html\
+Point your browser at http://localhost:8080/sigma/login.html
 Default credentials are: admin/admin
 
 ### Debugging tips
