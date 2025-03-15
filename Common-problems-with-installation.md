@@ -9,3 +9,16 @@ differ, then you may need to edit your config.xml manually.
 version. 
 * If you use a different mirror or version you'll need to change the wget commend below. Change "theuser" below to your user name.
 * If your installation isn't working and you're getting funny "null"s in your paths try opening permissions on your `$SIGMA_HOME`, `$CATALINA_HOME` and `$SIGMA_SRC` directories.
+
+## AWS/Vagrant Notes
+On AWS it helps to be reminded of which server you're on.  I use machine size as a reminder with
+
+```sh
+export HOST_TYPE=`curl http://169.254.169.254/latest/meta-data/instance-type`
+PS1="$HOST_TYPE:"PS1
+```
+or on Vagrant, something like
+
+```sh
+PS1=Vagrant:$PS1
+```
