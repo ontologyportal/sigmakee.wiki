@@ -1,3 +1,7 @@
+[Back to Sigmakee repository](https://github.com/ontologyportal/sigmakee/tree/master)
+
+[Other ways to install Sigmakee](https://github.com/ontologyportal/sigmakee/wiki/Sigmakee-Wiki)
+
 # Vampire
 
 If you want to use Vampire instead of or in addition to E, follow these
