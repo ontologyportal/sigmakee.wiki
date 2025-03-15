@@ -15,7 +15,13 @@ Set a username and a password. After installed, to open a Linux terminal, just o
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/55eba834-07fa-44cb-8aac-7e3ccc74143d" />
 
-Open the WSL command line interface and navigate to the Linux home directory:
+## Run WSL
+Open the WSL command line interface.
+
+
+<img width="587" alt="WSLOpen" src="https://github.com/user-attachments/assets/aad067fb-c770-4c60-af8e-65e68151c69b" />
+
+Navigate to the Linux home directory if not already there.
 
 ```
 cd ~
