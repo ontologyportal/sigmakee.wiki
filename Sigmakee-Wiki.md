@@ -1,5 +1,15 @@
-# Welcome to the Sigmakee!
+# Getting Started
 
 ## Installation Instructions
+### Recommended Methods
+* [Linux installation](https://github.com/ontologyportal/sigmakee/wiki/Linux)
+* [MacOS installation](https://github.com/ontologyportal/sigmakee/blob/master/INSTALL.MacOS)
+* [Windows installation](https://github.com/ontologyportal/sigmakee/wiki/Windows-installation)
 
+### Other methods (power users)
+* [Container-Based installation (Docker)](https://github.com/ontologyportal/sigmakee/wiki/Container%E2%80%90Based-installation)
+* [Vagrant Virtual Machine installation](https://github.com/ontologyportal/sigmakee/wiki/Vagrant-Virtual-Machine-installation)
+
+## Miscellaneous
+* [Optional Vampire manual installation](https://github.com/ontologyportal/sigmakee/wiki/Vampire-installation)
 
