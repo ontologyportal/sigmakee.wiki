@@ -20,9 +20,7 @@ admin/admin
 when finished:
 docker stop trial04
 
-===================
-macOS install notes
-===================
+# macOS install notes
 
 - java path can be accessed with: /usr/libexec/java_home
 - obtain git from the xcode tools with "xcode-select --install”, or install
@@ -47,7 +45,8 @@ variables created before any next steps. Replace /Users/user with your home
 directory.   NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git repos.
 ~/workspace is just a default suggestion
 
-  # For SIGMA
+### For SIGMA
+```
   export SIGMA_HOME=/Users/user/.sigmakee
   export ONTOLOGYPORTAL_GIT=~/workspace
   export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee
@@ -55,7 +54,7 @@ directory.   NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git 
   export CATALINA_HOME=brew.path.to.apache-tomcat-9*
   export PATH=$CATALINA_HOME/bin:$PATH
   export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*
-
+```
 Next, execute step-by-step the commands below (tested on MacOS 10.14.5 to Sonoma 15.3):
 
 You will need at least Java 21+ (avoid JDK 17) to compile SigmaKEE and to run
@@ -63,12 +62,12 @@ Apache Tomcat and Apache Ant.
 
 If you want to manually install a JDK, download it from here: https://jdk.java.net/archive/
 
-# Check your JDK path, open a terminal and run:
-
+### Check your JDK path, open a terminal and run:
+```
   /usr/libexec/java_home --verbose
-
-# Find your JDK (arm64 or x64) path and copy it (choose the one with the /JavaVirtualMachines/ instead of /Internet Plug-Ins/)
-
+```
+### Find your JDK (arm64 or x64) path and copy it (choose the one with the /JavaVirtualMachines/ instead of /Internet Plug-Ins/)
+```
   export JAVA_HOME= 'path from before', then make sure "bin" is on our PATH
 
   export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-23.jdk/Contents/Home
@@ -79,13 +78,15 @@ mkdir workspace
 cd workspace
 git clone https://github.com/ontologyportal/sigmakee
 cd sigmakee
+```
 
-Install (ensure the above preparations have been performed)
+### Install (ensure the above preparations have been performed)
+```
 > source ~/.zshrc
 > ant install
 > ant
-
-*** Legacy install steps now taken care of by the above command "ant install"
+```
+## Legacy install steps now taken care of by the above command "ant install"
 cd ~
 mkdir workspace
 mkdir .sigmakee
@@ -176,7 +177,7 @@ Vampire theorem prover - follow instructions in the main README
 
 To build/run/debug/test using the NetBeans IDE, define a
 nbproject/private/private.properties file with these keys:
-
+```
     # private properties
     javaapis.dir=${user.home}/javaapis
     workspace=${javaapis.dir}/INSAFE
@@ -201,3 +202,4 @@ nbproject/private/private.properties file with these keys:
     user=${your.email.user.name}
     my.email=${user}@${your.email.domain}
     my.name=${your.name}
+```
