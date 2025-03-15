@@ -4,9 +4,22 @@
 
 # System preparation on Linux
 
-Make sure that throughout the commands below that you replace "theuser" with \
-your desired user name. Also, if you know you already have sudo priviledges, you
-can skip to "Install unzip"
+Make sure that throughout the commands below that you replace "theuser" with your desired user name.
+
+## Check that you are using Bash
+The installation instructions are meant to be run in bash. If you are unsure if you are using bash, check
+```
+echo $SHELL
+```
+This should return "/bin/bash". 
+
+If it does not, change to bash using the following.
+```
+chsh -s /bin/bash
+```
+
+## Separate User Account (if desired)
+If you want to install Sigma in a separate user account, create a new user (theuser):
 
 create user theuser
 ```sh
@@ -28,11 +41,8 @@ sudo mkdir theuser
 sudo chown theuser theuser
 cd theuser
 ```
-make sure you're running bash (and answer /bin/bash)
-```sh
-chsh
-```
 
+## Install pre-requisites
 Install unzip
 ```sh
 sudo apt-get install unzip
