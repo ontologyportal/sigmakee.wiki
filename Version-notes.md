@@ -1,3 +1,5 @@
+[Back to Sigmakee repository](https://github.com/ontologyportal/sigmakee/tree/master)
+
 # 2024 November 2
 We're making some improvements to clean up the configuration and code of Sigma and its associated projects. For existing installations, some changes are needed to stay in sync. OpenJDK is now supported, eliminating the dependency on Oracle JDK. Tomcat 9 is now required. A new environment variable SIGMA_CP is now required in your .bashrc (or similar for non-Linux). Please let us know if you have any issues!
 
