@@ -2,6 +2,16 @@
 
 [Other ways to install Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
 
+# Quick Install
+From any folder on a Debian/Ubuntu distribution:
+
+```
+wget https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/LinuxInstall.sh
+source LinuxInstall.sh
+```
+
+LinuxInstall.sh will do a standard install with recommended settings. If you are doing something non-standard, or can't get the LinuxInstall.sh to work, then continue the steps below.
+
 # Overview
 These installation steps will create three folders in your $HOME directory:
 
