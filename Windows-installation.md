@@ -8,7 +8,7 @@ WSL is a way to run Linux on a Windows machine.
 Open up CMD prompt and install WSL version 2. [Detailed instructions here.](https://learn.microsoft.com/en-us/windows/wsl/install)
 
 ```
-    wsl –-install
+    wsl –-install -d Ubuntu
 ```
 
 Set a username and a password. After installed, to open a Linux terminal, just open WSL as you would any other windows application. Upon opening, you will see a Linux command line interface. WSL has access to a separate Linux filesystem that can be conveniently browsed in Windows explorer.
