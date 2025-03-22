@@ -10,6 +10,8 @@ wget https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master
 source LinuxInstall.sh
 ```
 
+[Running Sigma](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
+
 LinuxInstall.sh will do a standard install with recommended settings. If you are doing something non-standard, or can't get the LinuxInstall.sh to work, then continue the steps below.
 
 # Overview
@@ -275,22 +277,4 @@ java -Xmx10g -Xss1m -cp $SIGMA_CP com.articulate.sigma.KB -c Object Transaction
 ```
 
 # Running Sigma
-To start Tomcat, execute:
-```sh
-$CATALINA_HOME/bin/startup.sh
-```
-or simply
-```sh
-startup.sh
-```
-since $CATALINA_HOME/bin is on your PATH
-
-Verify that you see the same Java version when you startup Apache Tomcat that you do when you run java -version. 
-
-Point your browser at http://localhost:8080/sigma/login.html
-Default credentials are: admin/admin
-
-### Debugging tips
-
-- If login.html redirects you to init.jsp that means the system is still initializing. Wait a minute or two and try again.
-- If you get an initial login error, try turning off your network card and try again. Some intranets block server requests that are not recognized.
+* [Running Sigma](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
