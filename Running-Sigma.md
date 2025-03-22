@@ -1,3 +1,7 @@
+[Back to Sigmakee repository](https://github.com/ontologyportal/sigmakee/tree/master)
+
+[Installation instructions for Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
+
 Sigma is hosted on a Tomcat server. To start Tomcat, execute:
 ```sh
 $CATALINA_HOME/bin/startup.sh
