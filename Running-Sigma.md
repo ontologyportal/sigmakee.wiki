@@ -3,18 +3,25 @@
 [Installation instructions for Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
 
 Sigma is hosted on a Tomcat server. To start Tomcat, execute:
-```sh
-$CATALINA_HOME/bin/startup.sh
-```
-or simply
 
 ```sh
 startup.sh
 ```
-since $CATALINA_HOME/bin is on your PATH
+since $CATALINA_HOME/bin is on your PATH, 
+
+or simply
+
+```sh
+$CATALINA_HOME/bin/startup.sh
+```
 
 Point your browser at http://localhost:8080/sigma/login.html
 Default credentials are: admin/admin
+
+Shutdown the server with
+```sh
+shutdown.sh
+```
 
 ## Test run
 ```sh
