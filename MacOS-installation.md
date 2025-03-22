@@ -86,6 +86,9 @@ cd sigmakee
 > ant install
 > ant
 ```
+
+[Running Sigma](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
+
 ## Legacy install steps now taken care of by the above command "ant install"
 cd ~
 mkdir workspace
