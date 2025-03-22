@@ -50,7 +50,7 @@ directory.   NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git 
   export SIGMA_HOME=/Users/user/.sigmakee
   export ONTOLOGYPORTAL_GIT=~/workspace
   export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee
-  export CATALINA_OPTS="$CATALINA_OPTS -Xmx10g -Xss1m"
+  export CATALINA_OPTS="-Xmx10g -Xss1m"
   export CATALINA_HOME=brew.path.to.apache-tomcat-9*
   export PATH=$CATALINA_HOME/bin:$PATH
   export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*
