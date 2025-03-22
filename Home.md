@@ -14,4 +14,9 @@
 ## Miscellaneous
 * [Optional Vampire manual installation](https://github.com/ontologyportal/sigmakee/wiki/Vampire-installation)
 * [Common problems with installation](https://github.com/ontologyportal/sigmakee/wiki/Common-problems-with-installation)
+* [SUMO jEdit plugin](https://github.com/ontologyportal/SUMOjEdit)
+* [jEdit Integration with Sigma](https://github.com/ontologyportal/sigmakee/wiki/jEdit-Integration-with-Sigma)
+
+## Running Sigmakee
+* [Running Sigmakee](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
 
