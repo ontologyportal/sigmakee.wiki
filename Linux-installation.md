@@ -7,7 +7,7 @@ From any folder on a Debian/Ubuntu distribution:
 
 ```
 wget https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/LinuxInstall.sh
-source LinuxInstall.sh
+bash LinuxInstall.sh
 ```
 
 [Running Sigma](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
