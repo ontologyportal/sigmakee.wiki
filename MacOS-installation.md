@@ -6,7 +6,10 @@
 
 
 With Homebrew (install Homebrew from http://brew.sh):
-brew install --cask docker <- will install the latest Docker Desktop for macOS
+```
+brew install --cask docker 
+```
+will install the latest Docker Desktop for macOS
 
 then:
 open -a Docker <- to get the Docker daemon running
