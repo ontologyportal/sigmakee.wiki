@@ -28,6 +28,7 @@ docker stop trial04
 - instead of ~/.bash_profile edit ~/.zshrc
 - With Homebrew, install these packages:
 
+```
 brew install curl
 brew install wget
 brew install make
@@ -37,6 +38,7 @@ brew install git
 brew install graphviz
 brew install ant
 brew install tomcat@9
+```
 
 Note: Installing ant and/or tomcat will also install the latest openjdk
 
