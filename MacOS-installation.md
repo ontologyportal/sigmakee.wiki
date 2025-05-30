@@ -20,8 +20,10 @@ docker run -it -d -p 8080:8080 --name trial04 apease/sigmakee:latest
 can sub "trial04" to anything you like
 
 point a browser to:
+```
 http://localhost:8080/sigma/login.html
 admin/admin
+```
 
 when finished:
 docker stop trial04
@@ -55,13 +57,13 @@ directory.   NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git 
 
 ### For SIGMA
 ```
-  export SIGMA_HOME=/Users/user/.sigmakee
-  export ONTOLOGYPORTAL_GIT=~/workspace
-  export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee
-  export CATALINA_OPTS="-Xmx10g -Xss1m"
-  export CATALINA_HOME=brew.path.to.apache-tomcat-9*
-  export PATH=$CATALINA_HOME/bin:$PATH
-  export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*
+export SIGMA_HOME=/Users/user/.sigmakee
+export ONTOLOGYPORTAL_GIT=~/workspace
+export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee
+export CATALINA_OPTS="-Xmx10g -Xss1m"
+export CATALINA_HOME=brew.path.to.apache-tomcat-9*
+export PATH=$CATALINA_HOME/bin:$PATH
+export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*
 ```
 Next, execute step-by-step the commands below (tested on MacOS 10.14.5 to Sonoma 15.3):
 
@@ -72,14 +74,14 @@ If you want to manually install a JDK, download it from here: https://jdk.java.n
 
 ### Check your JDK path, open a terminal and run:
 ```
-  /usr/libexec/java_home --verbose
+/usr/libexec/java_home --verbose
 ```
 ### Find your JDK (arm64 or x64) path and copy it (choose the one with the /JavaVirtualMachines/ instead of /Internet Plug-Ins/)
 ```
-  export JAVA_HOME= 'path from before', then make sure "bin" is on our PATH
+export JAVA_HOME= 'path from before', then make sure "bin" is on our PATH
 
-  export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-23.jdk/Contents/Home
-  export PATH=$JAVA_HOME/bin:$PATH
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-23.jdk/Contents/Home
+export PATH=$JAVA_HOME/bin:$PATH
 
 cd ~
 mkdir workspace
@@ -90,14 +92,15 @@ cd sigmakee
 
 ### Install (ensure the above preparations have been performed)
 ```
-> source ~/.zshrc
-> ant install
-> ant
+source ~/.zshrc
+ant install
+ant
 ```
 
 [Running Sigma](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
 
 ## Legacy install steps now taken care of by the above command "ant install"
+```
 cd ~
 mkdir workspace
 mkdir .sigmakee
@@ -118,12 +121,17 @@ git clone https://github.com/ontologyportal/SigmaUtils
 cd ../Programs
 curl -O 'https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz'
 tar xvfz WordNet-3.0.tar.gz
+```
 
 If while you are trying to decompress the WordNet-3.0 file, you are getting the message "Unsupported format" then try to download WordNet-3.0 again by using the next command:
-- wget 'https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz'
+```
+wget 'https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz'
+```
 and try to uncompress again:
-- tar xvfz WordNet-3.0.tar.gz
-
+```
+tar xvfz WordNet-3.0.tar.gz
+```
+```
 cp -iav WordNet-3.0/dict/* ~/workspace/sumo/WordNetMappings/
 rm WordNet-3.0.tar.gz
 
@@ -143,31 +151,41 @@ cp WordNet-3.0/dict/* ~/.sigmakee/KBs/WordNetMappings/
 May have to precede the last command with "sudo"
 
 cp ~/workspace/sigmakee/config.xml ~/.sigmakee/KBs
+```
 (SOS) edit the config.xml changing all `wrong paths` to the value of `$HOME` and adapting all variables)
 
 For Homebrew installations of GraphViz, change the path in config.xml for
 graphVizDir to: /usr/local/bin
 
+```
 cd ~/workspace/sigmakee
 source ~/.zshrc or ~/.bash_profile
 ant
+```
 *** End legacy install steps
 
 If you want to support multiple users, follow the steps in section "Account Management" from the
 README.txt below to set up accounts.  Please note however this is not working as of Apr, 2020.
 
 To test run
-
-  java -Xmx10g -Xss1m -cp $SIGMA_CP \
-    com.articulate.sigma.KB -c Object Transaction
-
+```
+java -Xmx10g -Xss1m -cp $SIGMA_CP \
+com.articulate.sigma.KB -c Object Transaction
+```
 
 If you want to monitor the server's condition and if it started successfully you can run:
+```
 tail -f $CATALINA_HOME/logs/catalina.out
+```
 
 To start Tomcat execute:
+```
 $CATALINA_HOME/bin/startup.sh
-or simply: startup.sh
+```
+or simply: 
+```
+startup.sh
+```
 since $CATALINA_HOME/bin was exported to your PATH
 
 Point your browser at http://localhost:8080/sigma/login.html
