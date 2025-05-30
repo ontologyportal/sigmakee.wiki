@@ -12,9 +12,12 @@ brew install --cask docker
 will install the latest Docker Desktop for macOS
 
 then:
+```
 open -a Docker <- to get the Docker daemon running
 docker pull apease/sigmakee <- will pull the latest image
-docker run -it -d -p 8080:8080 --name trial04 apease/sigmakee:latest <- can sub trial04 to anything you like
+docker run -it -d -p 8080:8080 --name trial04 apease/sigmakee:latest 
+```
+can sub "trial04" to anything you like
 
 point a browser to:
 http://localhost:8080/sigma/login.html
