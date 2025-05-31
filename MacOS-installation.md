@@ -61,7 +61,7 @@ export SIGMA_HOME=/Users/user/.sigmakee
 export ONTOLOGYPORTAL_GIT=~/workspace
 export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee
 export CATALINA_OPTS="-Xmx10g -Xss1m"
-export CATALINA_HOME=brew.path.to.apache-tomcat-9*
+export CATALINA_HOME=/usr/local/Cellar/tomcat@9/9.0.105/libexec
 export PATH=$CATALINA_HOME/bin:$PATH
 export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*
 ```
@@ -135,7 +135,7 @@ tar xvfz WordNet-3.0.tar.gz
 cp -iav WordNet-3.0/dict/* ~/workspace/sumo/WordNetMappings/
 rm WordNet-3.0.tar.gz
 
-curl -O 'http://wwwlehre.dhbw-stuttgart.de/~sschulz/WORK/E_DOWNLOAD/V_3.1/E.tgz'
+curl -O 'http://wwwlehre.dhbw-stuttgart.de/~sschulz/WORK/E_DOWNLOAD/V_2.6/E.tgz'
 tar xvzf E.tgz
 rm E.tgz
 cd E
@@ -188,7 +188,7 @@ startup.sh
 ```
 since $CATALINA_HOME/bin was exported to your PATH
 
-Point your browser at http://localhost:8080/sigma/login.html
+Point your browser to: http://localhost:8080/sigma/login.html
 Default credentials are: admin/admin
 
 If you get an initial login error, try turning off your network card and try again.
