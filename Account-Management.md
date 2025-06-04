@@ -22,9 +22,10 @@ user "admin", then your config.xml will need this line added.
   <preference name="dbUser" value="admin" />
 ```
 
-To handle the account registration feature, you'll need to have an email account and supply the
-password in the .bashrc file where your Sigma installation is runnning.  Gmail might be convenient
-for this. Change the password "my_pass" to your password on Gmail (or other service that you specify)
+For the moderator to handle the account registration feature, you'll need to have an email account 
+and supply the from email and password in the .bashrc file where your Sigma server installation is 
+running.  Gmail might be convenient for this. Change the password "my_pass" to your password on Gmail 
+(or other service that you specify)
 
 ```sh
 export SIGMA_EMAIL_USER="my_email"
