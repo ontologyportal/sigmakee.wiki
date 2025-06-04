@@ -27,6 +27,7 @@ password in the .bashrc file where your Sigma installation is runnning.  Gmail m
 for this. Change the password "my_pass" to your password on Gmail (or other service that you specify)
 
 ```sh
+export SIGMA_EMAIL_USER="my_email"
 export SIGMA_EMAIL_PASS="my_pass"
 export SIGMA_EMAIL_SERVER="smtp.gmail.com"
 ```
