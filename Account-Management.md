@@ -25,7 +25,8 @@ user "admin", then your config.xml will need this line added.
 For the moderator to handle the account registration feature, you'll need to have an email account 
 and supply your from email, username and password for your email account in the .bashrc file where 
 the Sigma server installation is running. Gmail might be convenient for this. Change the 
-"my_email_address", "my_user", "my_pass" and specify the Gmail smtp (or other service that you specify).
+"my_email_address", "my_user", "my_pass" and specify the Gmail smtp 
+(or other service that you specify).
 
 ```sh
 export SIGMA_EMAIL_ADDRESS="my_email_address"
