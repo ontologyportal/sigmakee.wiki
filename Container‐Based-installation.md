@@ -32,9 +32,6 @@ Access from a browser with http://localhost:8080/sigma/login.html . Use admin fo
 
 # Build a New Docker Image
 
-Please note that the Docker container version of Sigma is several years out of date.  A native install of Sigma is
-recommended.
-
 To build a new docker container follow these steps where `$SIGMA_SRC` is your sigmakee git repo path.
 First, download Linux/x64 from https://download.java.net/java/GA/jdk23/3c5b90190c68498b986a97f276efd28a/37/GPL/openjdk-23_linux-x64_bin.tar.gz
 Note that if you don't download that exact version, you'll need to edit sigmastart.sh so that the filename
