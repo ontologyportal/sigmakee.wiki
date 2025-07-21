@@ -2,7 +2,7 @@
 
 [Other ways to install Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
 
-# Container-Based installation
+# Container-Based installation (at least 16GB RAM required)
 
 First, install docker if you don't have it already
 
