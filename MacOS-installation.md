@@ -57,13 +57,13 @@ directory.   NOTE: ONTOLOGYPORTAL_GIT can be anywhere you wish to store the git 
 
 ### For SIGMA
 ```
-export SIGMA_HOME=/Users/user/.sigmakee
-export ONTOLOGYPORTAL_GIT=~/workspace
-export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee
-export CATALINA_OPTS="-Xmx10g -Xss1m"
-export CATALINA_HOME=/usr/local/Cellar/tomcat@9/9.0.105/libexec
-export PATH=$CATALINA_HOME/bin:$PATH
-export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*
+echo "export SIGMA_HOME=~/.sigmakee" >> .zashrc
+echo "export ONTOLOGYPORTAL_GIT=~/workspace" >> .zashrc
+echo "export SIGMA_SRC=$ONTOLOGYPORTAL_GIT/sigmakee" >> .zashrc
+echo "export CATALINA_OPTS="-Xmx10g -Xss1m" >> .zashrc
+echo "export CATALINA_HOME=~/Programs/apache-tomcat-9.0.107" >> .zashrc
+echo "export PATH=$CATALINA_HOME/bin:$PATH" >> .zashrc
+echo "export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*" >> .zashrc
 ```
 Next, execute step-by-step the commands below (tested on MacOS 10.14.5 to Sonoma 15.3):
 
