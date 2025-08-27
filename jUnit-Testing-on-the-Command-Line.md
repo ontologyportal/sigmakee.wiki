@@ -1,6 +1,6 @@
 ```sh
 java -Xmx10g -Xss1m -cp $SIGMA_CP:\
-  $SIGMA_SRC/build/test/classes \
+  $SIGMA_SRC/build/classes/test \
   org.junit.runner.JUnitCore \
   com.articulate.sigma.UnitTestSuite
 ```
