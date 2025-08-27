@@ -1,6 +1,6 @@
 ```sh
 java -Xmx10g -Xss1m -cp $SIGMA_CP:\
-  $SIGMA_SRC/build/test/classes \
+  $SIGMA_SRC/build/test/classes:lib/junit-4.13.2.jar \
   org.junit.runner.JUnitCore \
   com.articulate.sigma.UnitTestSuite
 ```
@@ -10,7 +10,7 @@ for example
 
 ```sh
 java -Xmx10g -Xss1m -cp $SIGMA_CP:\
-  $SIGMA_SRC/build/test/classes \
+  $SIGMA_SRC/build/test/classes:lib/junit-4.13.2.jar \
   com.articulate.sigma.SingleJUnitTestRunner \
   com.articulate.sigma.KbIntegrationTest#testIsChildOf3
 ```
