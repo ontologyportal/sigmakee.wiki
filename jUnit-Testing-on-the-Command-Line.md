@@ -10,7 +10,7 @@ for example
 
 ```sh
 java -Xmx10g -Xss1m -cp $SIGMA_CP:\
-  $SIGMA_SRC/build/test/classes \
+  $SIGMA_SRC/build/classes/test \
   com.articulate.sigma.SingleJUnitTestRunner \
   com.articulate.sigma.KbIntegrationTest#testIsChildOf3
 ```
