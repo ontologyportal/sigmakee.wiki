@@ -2,7 +2,7 @@ First run:
 ```sh
 ant compile.test
 ```
-Then,
+Then, to run a single test class (replace com.articulate.sigma.UnitTestSuite with the test of your choice)
 ```sh
 java -Xmx10g -Xss1m \
 -cp $SIGMA_CP:$SIGMA_SRC/build/test/classes \
