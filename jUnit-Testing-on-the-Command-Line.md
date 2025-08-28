@@ -1,3 +1,8 @@
+First run:
+```sh
+ant compile.test
+```
+Then,
 ```sh
 java -Xmx10g -Xss1m \
 -cp $SIGMA_CP:$SIGMA_SRC/build/test/classes \
