@@ -6,7 +6,7 @@
 From any folder on a Debian/Ubuntu distribution:
 
 ```
-curl https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/LinuxInstall.sh | bash LinuxInstall.sh
+curl https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/LinuxInstall.sh | bash
 ```
 
 [Running Sigma](https://github.com/ontologyportal/sigmakee/wiki/Running-Sigma)
