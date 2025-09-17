@@ -10,10 +10,10 @@ cd ~
 echo "export SIGMA_CP=$SIGMA_SRC/build/sigmakee.jar:$SIGMA_SRC/lib/*" >> .bashrc
 cd Programs
 rm -r apache-tomcat-8.5.23/
-wget 'https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.97/bin/apache-tomcat-9.0.97.zip'
-unzip apache-tomcat-9.0.97.zip
-rm apache-tomcat-9.0.97.zip
-cd ~/Programs/apache-tomcat-9.0.97/bin
+wget 'https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.107/bin/apache-tomcat-9.0.107.zip'
+unzip apache-tomcat-9.0.107.zip
+rm apache-tomcat-9.0.107.zip
+cd ~/Programs/apache-tomcat-9.0.107/bin
 chmod 777 *
 cd ../webapps
 chmod 777 *
@@ -21,7 +21,7 @@ chmod 777 *
 
 update CATALINA_HOME in your ~/.bashrc file
 ```
-CATALINA_HOME=~/Programs/apache-tomcat-9.0.97
+CATALINA_HOME=~/Programs/apache-tomcat-9.0.107
 ```
 Recompile sigmakee
 
