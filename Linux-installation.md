@@ -22,7 +22,8 @@ These installation steps will create three folders in your $HOME directory:
 
 Note: If you do not want to install in the $HOME directory, during the install process, set the desired install location with the following environment variables: $SIGMA_HOME, $ONTOLOGYPORTAL_GIT, and $CATALINA_HOME. Then do a manual install, rather than using the script.
 
-# System preparation on Linux
+# Legacy Install (not recommended)
+## System preparation on Linux
 
 Make sure that throughout the commands below that you replace "theuser" with your desired user name.
 
