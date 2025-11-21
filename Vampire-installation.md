@@ -47,3 +47,20 @@ being sure to terminate with -t for the timeout
 ```aidl
 VAMPIRE_OPTS="--mode portfolio --avatar off -qa answer_literal --schedule casc_2019 --proof tptp -t"
 ```
+
+# Compiling Higher Order Vampire
+
+The HOL branch of Vampire is in the process of being merged into the master branch but for now
+you have to do the following:
+
+```
+git clone https://github.com/vprover/vampire <https://github.com/ vprover/vampire> vampire-hol
+cd vampire-hol
+git checkout ahmed-new-hol
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_HOL=ON -DCMAKE_DISABLE_FIND_PACKAGE_Z3=ON
+make vampire   
+```
+
+and not just make
