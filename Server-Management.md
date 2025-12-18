@@ -1,5 +1,5 @@
-# Installation of Tomcat, Sigmakee, & Dependencies
+## Installation of Tomcat, Sigmakee, & Dependencies
 *
-# Updating & Restarting Sigmakee
+## Updating & Restarting Sigmakee
 
-# User & sigmaGroup Managment
+## User & sigmaGroup Managment
