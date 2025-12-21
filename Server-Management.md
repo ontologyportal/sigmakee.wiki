@@ -53,8 +53,38 @@
     ```
 
 * Tell git to ignore dubious ownership rules about this repo
+
     ```bash
     sudo git config --system --add safe.directory /srv/sigmakee-software/sigmakee
     ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/sumo
+    ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/E
+    ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/SigmaUtils
+    ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/TPTP-ANTLR
+    ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/TPTP4X
+    ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/sigmaAntlr
+    ```
+
+    ```bash
+    sudo git config --system --add safe.directory /srv/sigmakee-software/vampire
+    ```
+
 ## Updating & Restarting Sigmakee
 
