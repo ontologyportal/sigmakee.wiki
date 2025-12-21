@@ -98,7 +98,7 @@
   <preference name="celtdir" value="" />
   <preference name="dbUser" value="srose" />
   <preference name="editDir" value="/srv/sigmakee-software/sumo" />
-  <!-- <preference name="eprover" value="/opt/sigmakee-runtime/e_ltb_runner" /> -->
+  <preference name="eprover" value="/opt/sigmakee-runtime/e_ltb_runner" />
   <preference name="eprover" value="/opt/sigmakee-runtime/eprover" />
   <preference name="graphVizDir" value="/usr/bin" />
   <preference name="holdsPrefix" value="no" />
