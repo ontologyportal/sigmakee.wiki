@@ -40,6 +40,18 @@
     sudo setfacl -R -d -m g:sigmaGroup:rwX /opt/sigmakee-runtime
     ```
 
+    ```bash
+    sudo find /var/lib/sigmakee-data -type d -exec chmod 2775 {} \;
+    sudo setfacl -R -m g:sigmaGroup:rwX /var/lib/sigmakee-data
+    sudo setfacl -R -d -m g:sigmaGroup:rwX /var/lib/sigmakee-data
+    ```
+
+    ```bash
+    sudo find /srv/sigmakee-software -type d -exec chmod 2775 {} \;
+    sudo setfacl -R -m g:sigmaGroup:rwX /srv/sigmakee-software
+    sudo setfacl -R -d -m g:sigmaGroup:rwX /srv/sigmakee-software
+    ```
+
 * Tell git to ignore dubious ownership rules about this repo
     ```bash
     sudo git config --system --add safe.directory /srv/sigmakee-software/sigmakee
