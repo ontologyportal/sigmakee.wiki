@@ -35,8 +35,9 @@
 ### Modify Group Permissions
 * Give group ownership to everything under the directory and make it writable
     ```bash
-    sudo chgrp -R sigmaGroup /srv/sigmakee-software; 
-    sudo find /srv/sigmakee-software -type d -exec chmod 2775 {} \;
+    sudo find /opt/sigmakee-runtime -type d -exec chmod 2775 {} \;
+    sudo setfacl -R -m g:sigmaGroup:rwX /opt/sigmakee-runtime
+    sudo setfacl -R -d -m g:sigmaGroup:rwX /opt/sigmakee-runtime
     ```
 
 * Tell git to ignore dubious ownership rules about this repo
