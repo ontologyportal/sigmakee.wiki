@@ -33,9 +33,9 @@
    ```
 
 ### Modify Group Permissions
-* Give group ownership to the runtime directory
+* Give group ownership to everything under the directory
    ```bash
-   sudo chown -R sigmakee:sigmaGroup /opt/sigmakee-runtime
+   sudo chgrp -R sigmaGroup /srv/sigmakee-software
    ```
 
 ## Updating & Restarting Sigmakee
