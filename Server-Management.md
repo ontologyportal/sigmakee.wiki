@@ -33,10 +33,15 @@
    ```
 
 ### Modify Group Permissions
-* Give group ownership to everything under the directory
+* Give group ownership to everything under the directory and make it writable
    ```bash
-   sudo chgrp -R sigmaGroup /srv/sigmakee-software
+   sudo chgrp -R sigmaGroup /srv/sigmakee-software; 
+   sudo find /srv/sigmakee-software -type d -exec chmod 2775 {} \;
    ```
 
+* Tell git to ignore dubious ownership rules about this repo
+```bash
+sudo git config --system --add safe.directory /srv/sigmakee-software/sigmakee
+```
 ## Updating & Restarting Sigmakee
 
