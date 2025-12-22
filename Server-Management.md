@@ -2,7 +2,7 @@
 
 1. /srv/sigmakee-software/* (Source code)
 
-2. /opt/sigmakee-runtime/* (Executables)
+2. /opt/sigmakee-runtime/* (Tomcat & Executables)
 
 3. /var/lib/sigmakee-data/* (Service Data)
 
