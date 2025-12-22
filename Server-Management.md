@@ -8,9 +8,9 @@
 
 
 ## Updating & Restarting Sigmakee
-* systemd service file for /opt/sigmakee-runtime/apache-tomcat-9.0.105 is found under /etc/systemd/system/sigmakee-tomcat.service directory.
+* system service file for /opt/sigmakee-runtime/apache-tomcat-9.0.105 is found at /etc/systemd/system/sigmakee-tomcat.service.
 
-* Any user within the sudoers group should be able to run the following systemd commands to control the tomcat server runtime
+* Any user within the sigmaGroup should be able to run the following systemctl commands to control the tomcat server.
     ```bash
     systemctl stop sigmakee-tomcat.service
     ```
