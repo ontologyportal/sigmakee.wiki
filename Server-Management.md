@@ -6,8 +6,6 @@
 
 3. /var/lib/sigmakee-data/* (Service Data)
 
-4. /etc/sigmakee/* (Configuration & Versions)
-
 
 ## Updating & Restarting Sigmakee
 * systemd service file for /opt/sigmakee-runtime/apache-tomcat-9.0.105 is found under /etc/systemd/system/sigmakee-tomcat.service directory.
