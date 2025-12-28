@@ -4,7 +4,7 @@
 
 2. /opt/sigmakee-runtime/* (Tomcat & Executables)
 
-3. /var/lib/sigmakee-data/* (Service Data)
+3. /var/lib/sigmakee-data/* (.sigmakee & Wordnet Data)
 
 
 ## Updating & Restarting Sigmakee
