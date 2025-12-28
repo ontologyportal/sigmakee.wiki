@@ -20,6 +20,45 @@
     ```bash
     systemctl restart sigmakee-tomcat.service
     ```
+    Complete /etc/systemd/system/sigmakee-tomcat.service file
+
+    ```bash
+    [Unit]
+    Description=SigmaKEE Tomcat
+    After=network.target
+
+    [Service]
+    Type=forking
+    User=srose
+    Group=sigmaGroup
+
+    Environment="JAVA_HOME=/usr/lib/jvm/java-21-openjdk"
+    Environment="CATALINA_HOME=/opt/sigmakee-runtime/apache-tomcat-9.0.105"
+    Environment="CATALINA_BASE=/opt/sigmakee-runtime/apache-tomcat-9.0.105"
+    Environment="PATH=/opt/sigmakee-runtime:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+
+    # Let systemd track the PID reliably:
+    Environment="CATALINA_PID=/run/sigmakee-tomcat.pid"
+
+    # Your memory settings:
+    Environment="CATALINA_OPTS=-Xmx10g -Xss1m"
+
+    # Start/stop using catalina.sh so stop is a real shutdown
+    ExecStart=/opt/sigmakee-runtime/apache-tomcat-9.0.105/bin/catalina.sh start
+    ExecStop=/opt/sigmakee-runtime/apache-tomcat-9.0.105/bin/catalina.sh stop 30 -force
+
+    # Optional: treat reload as a graceful restart
+    ExecReload=/bin/kill -s HUP $MAINPID
+
+    # Give it time to shut down cleanly
+    TimeoutStopSec=45
+
+    Restart=on-failure
+    RestartSec=5
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
 
 ## sigmaGroup Managment
 * Print names of users in the sigmaGroup
