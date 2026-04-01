@@ -235,7 +235,7 @@ sudo nano /etc/logrotate.d/tomcat-catalina
 
 * Add the following text to the file, renaming the path to the actual tomcat log file dir on the server.
 ```bash
-/home/shaun/Programs/apache-tomcat-9.0.97/logs/catalina.out {
+/opt/sigmakee-runtime/apache-tomcat-9.0.105/logs/catalina.out {
     daily
     rotate 5
     missingok
@@ -249,7 +249,7 @@ sudo nano /etc/logrotate.d/tomcat-catalina
 
 * You can delete existing tomcat logs older than 5 days using this bash command, again renaming the path to match the actual tomcat logs dir on the server.
 ```bash
-find /home/shaun/Programs/apache-tomcat-9.0.97/logs -type f \( \
+find /opt/sigmakee-runtime/apache-tomcat-9.0.105/logs -type f \( \
   -name "catalina.*.log" -o \
   -name "localhost.*.log" -o \
   -name "manager.*.log" -o \
@@ -273,5 +273,5 @@ crontab -e
 
 * Select an editor and past the following to run at 2am daily and delete log files older than 5 days
 ```bash
-0 2 * * * find /home/shaun/Programs/apache-tomcat-9.0.97/logs -type f \( -name "catalina.*.log" -o -name "localhost.*.log" -o -name "manager.*.log" -o -name "host-manager.*.log" -o -name "localhost_access_log.*.txt" -o -name "catalina.out-*" \) -mtime +5 -delete
+0 2 * * * find /opt/sigmakee-runtime/apache-tomcat-9.0.105/logs -type f \( -name "catalina.*.log" -o -name "localhost.*.log" -o -name "manager.*.log" -o -name "host-manager.*.log" -o -name "localhost_access_log.*.txt" -o -name "catalina.out-*" \) -mtime +5 -delete
 ```
