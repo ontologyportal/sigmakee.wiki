@@ -226,3 +226,52 @@
 </configuration>
 ```
 
+## Catalina.out Log Size Limits
+* Use logrotate to switch logs every day and rotate between only 5 of them, this deletes logs older than 5 days.
+* Create a logrotate config file in the etc folder
+```bash
+sudo nano /etc/logrotate.d/tomcat-catalina
+```
+
+* Add the following text to the file, renaming the path to the actual tomcat log file dir on the server.
+```bash
+/home/shaun/Programs/apache-tomcat-9.0.97/logs/catalina.out {
+    daily
+    rotate 5
+    missingok
+    notifempty
+    copytruncate
+    compress
+    delaycompress
+    dateext
+}
+```
+
+* You can delete existing tomcat logs older than 5 days using this bash command, again renaming the path to match the actual tomcat logs dir on the server.
+```bash
+find /home/shaun/Programs/apache-tomcat-9.0.97/logs -type f \( \
+  -name "catalina.*.log" -o \
+  -name "localhost.*.log" -o \
+  -name "manager.*.log" -o \
+  -name "host-manager.*.log" -o \
+  -name "localhost_access_log.*.txt" -o \
+  -name "catalina.out-*" \
+\) -mtime +5 -delete
+```
+
+* You can also add a cron job to regularly delete log files that aren't the main console output (catalina.out)
+    * catalina.out = console dump / everything that gets printed
+    * catalina.*.log = Tomcat server internals
+    * localhost.*.log = host/app-related errors and events
+    * localhost_access_log.*.txt = every HTTP request
+    * manager.* and host-manager.* = admin webapp logs
+
+* Run the following to create a new cron job
+```bash
+crontab -e
+```
+
+* Select an editor and past the following to run at 2am daily and delete log files older than 5 days
+```bash
+0 2 * * * find /home/shaun/Programs/apache-tomcat-9.0.97/logs -type f \( -name "catalina.*.log" -o -name "localhost.*.log" -o -name "manager.*.log" -o -name "host-manager.*.log" -o -name "localhost_access_log.*.txt" -o -name "catalina.out-*" \) -mtime +5 -delete
+```
