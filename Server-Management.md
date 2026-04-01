@@ -226,6 +226,65 @@
 </configuration>
 ```
 
+## AWS Certificate Renewal Using Certbot
+* Apache httpd Site Group
+    * AdamPease.org
+    * ArticulateSoftware.org
+    * OntologyPortal.org
+
+* Apache Tomcat
+    * Sigma.OntologyPortal.org
+
+1. ssh into AWS server (confidential IP)
+
+2. Check current Certbot certificates
+```bash
+certbot certificates
+```
+
+3. Do a test renewal first
+```bash
+certbot renew --dry-run
+``` 
+
+4. Do the renewal
+```bash
+certbot renew
+```
+
+5. Renew Apache for the httpd group
+```bash
+apachectl configtest
+```
+```bash
+apachectl graceful
+```
+
+6. Copy the renewed certificate files into tomcat
+```bash
+cd $CATALINA_HOME/conf
+```
+```bash
+cp /etc/letsencrypt/live/websites-2026/privkey.pem .
+```
+```bash
+cp /etc/letsencrypt/live/websites-2026/fullchain.pem .
+```
+```bash
+cp /etc/letsencrypt/live/websites-2026/chain.pem .
+```
+```bash
+cp /etc/letsencrypt/live/websites-2026/cert.pem .
+```
+
+7. Restart Tomcat
+```bash
+$CATALINA_HOME/bin/shutdown.sh
+```
+```bash
+$CATALINA_HOME/bin/startup.sh
+```
+
 ## Catalina.out Log Size Limits
 * Use logrotate to switch logs every day and rotate between only 5 of them, this deletes logs older than 5 days.
 * Create a logrotate config file in the etc folder
