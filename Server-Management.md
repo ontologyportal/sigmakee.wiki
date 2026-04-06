@@ -60,6 +60,67 @@
     WantedBy=multi-user.target
     ```
 
+* Any user within the sigmaGroup should be able to run the following systemctl commands to update all the sigmakee software.
+    ```bash
+    systemctl stop sigmakee-update.service
+    ```
+
+    Complete /etc/systemd/system/sigmakee-tomcat.service file
+    ```bash
+    [Unit]
+    Description=Update + rebuild Sigmakee and sync SUMO KBs, then restart Tomcat
+    After=network.target
+
+    [Service]
+    Type=oneshot
+    User=root
+    Group=root
+    ExecStart=/bin/bash /opt/sigmakee-runtime/update.sh update
+
+    # Helpful logging
+    StandardOutput=journal
+    StandardError=journal
+    ```
+    
+    This systemctl uses the following update.sh script, which I've stored in the directory /srv/sigmakee-software
+    ```bash
+    echo "Pulling sumo..."
+    cd /srv/sigmakee-software/sumo
+    git pull
+    echo "Transferring sumo to .sigmakee/KBs..."
+    cp *.kif /var/lib/sigmakee-data/.sigmakee/KBs
+    cp -R Translations /var/lib/sigmakee-data/.sigmakee/KBs
+    cp -R WordNetMappings /var/lib/sigmakee-data/.sigmakee/KBs
+    cp -R development /var/lib/sigmakee-data/.sigmakee/KBs
+    echo "Pulling SigmaUtils"
+    cd /srv/sigmakee-software/SigmaUtils
+    git pull
+    echo "Pulling TPTP-ANTLR..."
+    cd /srv/sigmakee-software/TPTP-ANTLR
+    git pull
+    echo "Pulling sigmaAntlr..."
+    cd /srv/sigmakee-software/sigmaAntlr
+    git pull
+    echo "Pulling sigmakee..."
+    cd /srv/sigmakee-software/sigmakee
+    git pull
+    echo "Rebuilding sigmakee war..."
+    ant
+    # Uncomment when sigmanlp is installed
+    # cd /srv/sigmakee-software/sigmanlp
+    # git pull
+    # Uncomment when sumonlp is installed
+    # cd /srv/sigmakee-software/sumonlp
+    echo "Deleting serialized KBs..."
+    rm $SIGMA_HOME/KBs/*.ser
+    rm $SIGMA_HOME/KBs/*.tptp
+    rm $SIGMA_HOME/KBs/WordNetMappings/*.ser
+    echo "Restarting tomcat..."
+    systemctl stop sigmakee-tomcat.service
+    systemctl start sigmakee-tomcat.service
+    echo "Update complete!"
+    ```
+
 ## sigmaGroup Managment
 * Print names of users in the sigmaGroup
    ```bash
