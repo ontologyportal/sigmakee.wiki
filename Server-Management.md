@@ -35,6 +35,7 @@
     Environment="JAVA_HOME=/usr/lib/jvm/java-21-openjdk"
     Environment="CATALINA_HOME=/opt/sigmakee-runtime/apache-tomcat-9.0.105"
     Environment="CATALINA_BASE=/opt/sigmakee-runtime/apache-tomcat-9.0.105"
+    Environment=SIGMA_HOME=/var/lib/sigmakee-data/.sigmakee
     Environment="PATH=/opt/sigmakee-runtime:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
 
     # Let systemd track the PID reliably:
