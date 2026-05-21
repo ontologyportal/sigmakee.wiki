@@ -1,3 +1,4 @@
+# Ontology & FSG Servers:
 ## Sigmakee Server Zones
 
 1. /srv/sigmakee-software/* (Source code)
@@ -396,3 +397,20 @@ crontab -e
 ```bash
 0 2 * * * find /opt/sigmakee-runtime/apache-tomcat-9.0.105/logs -type f \( -name "catalina.*.log" -o -name "localhost.*.log" -o -name "manager.*.log" -o -name "host-manager.*.log" -o -name "localhost_access_log.*.txt" -o -name "catalina.out-*" \) -mtime +5 -delete
 ```
+
+# AWS
+## Account Creation
+1. Generate a public/private ssh key pair
+```bash
+ssh-keygen -t ed25519
+``` 
+
+2. Request public key be added to servers ~/.ssh/authorized_keys via:
+```bash
+ssh-copy-id <publicKeyPath> ubuntu@<redactedIp>
+```
+
+## Certbot Certificate Renewal (Every 90 days, should be cron job)
+* Resources: 
+    https://medium.com/@raupach/how-to-install-lets-encrypt-with-tomcat-3db8a469e3d2
+    https://certbot.eff.org/instructions?ws=other&os=pip
