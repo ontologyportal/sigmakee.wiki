@@ -407,7 +407,7 @@ ssh-keygen -t ed25519
 
 2. Request public key be added to servers ~/.ssh/authorized_keys via:
 ```bash
-ssh-copy-id <publicKeyPath> ubuntu@<redactedIp>
+ssh-copy-id <publicKeyPath> ubuntu@13.57.62.184
 ```
 
 ## Certbot Certificate Renewal (Every 90 days, should be cron job)
