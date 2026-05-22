@@ -411,6 +411,11 @@ ssh-copy-id <publicKeyPath> ubuntu@13.57.62.184
 ```
 
 ## Certbot Certificate Renewal (Every 90 days, should be cron job)
+1. Check what certificates certbot knows about
+```bash
+certbot certificates
+```
+
 * Resources: 
     https://medium.com/@raupach/how-to-install-lets-encrypt-with-tomcat-3db8a469e3d2
     https://certbot.eff.org/instructions?ws=other&os=pip
