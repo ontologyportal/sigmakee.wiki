@@ -419,3 +419,60 @@ certbot certificates
 * Resources: 
     https://medium.com/@raupach/how-to-install-lets-encrypt-with-tomcat-3db8a469e3d2
     https://certbot.eff.org/instructions?ws=other&os=pip
+
+
+# Server Health Check Cron Job
+Created a server health checker class that will check each of the server urls listed in the file (ontology, fsg, sigma.ontologyportal) and send an email to all admins if one or more is down.
+
+This file is intended to be run by a cron job set up on each of the servers, so when one goes down the other will detect it.
+
+1) Create a health checking shell script.
+```bash
+nano /usr/local/sbin/sigmakee-healthcheck.sh
+```
+
+Save this into that file:
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+export SIGMA_HOME="/var/lib/sigmakee-data/.sigmakee"
+export CATALINA_HOME="/opt/sigmakee-runtime/apache-tomcat"
+
+cd /srv/sigmakee-software/sigmakee
+
+/usr/bin/java \
+  -Duser.home=/var/lib/sigmakee-data \
+  -DSIGMA_HOME=/var/lib/sigmakee-data/.sigmakee \
+  -cp "build/classes:lib/*" \
+  com.articulate.sigma.ServerHealthChecker --cron
+```
+
+2) Make it executable for all users
+```bash
+sudo chmod 755 /usr/local/sbin/sigmakee-healthcheck.sh
+```
+
+3) Create a cronjob to run the script every hour
+```bash
+sudo nano /etc/cron.d/sigmakee-healthcheck
+```
+
+```bash
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+*/60 * * * * root flock -n /var/lock/sigmakee-healthcheck.lock /usr/local/sbin/sigmakee-healthcheck.sh >> /var/log/sigmakee-healthcheck.log 2>&1
+
+```
+
+4) Create a log for it to print to
+```bash
+sudo touch /var/log/sigmakee-healthcheck.log
+sudo chmod 644 /var/log/sigmakee-healthcheck.log
+```
+
+You can test it locally by running:
+```bash
+java -cp "build/classes:lib/*" com.articulate.sigma.ServerHealthChecker
+```
