@@ -298,7 +298,7 @@
 * Apache Tomcat
     * Sigma.OntologyPortal.org
 
-1. ssh into AWS server (confidential IP)
+1. ssh into AWS server 13.57.62.184
 
 2. Check current Certbot certificates
 ```bash
