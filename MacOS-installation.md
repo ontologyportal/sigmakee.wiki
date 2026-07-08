@@ -3,25 +3,52 @@
 [Other ways to install Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
 
 
-## (Recommended) Curl Installation
+# (Recommended) Curl Installation
 
 The SigmaKEE installer automatically installs prerequisites, configures Java, downloads dependencies, builds the project, and verifies the installation.
 
+run
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/scripts/installation/install.sh | bash
 ```
 
-Explain that the installer automatically:
+## The installer will automatically:
 
-* checks for Homebrew
-* installs Xcode Command Line Tools
-* installs Java 21
-* installs Ant
-* installs Graphviz
-* installs Tomcat
-* installs WordNet
-* builds SigmaKEE
+* detect your operating system
+* install required packages
+* install/configure Java 21
+* clone/update required repositories
+* install Tomcat
+* install WordNet
+* install E Prover
+* install Vampire
+* configure SigmaKEE
+* build SigmaKEE
+* verify the installation
 
+## Installation Layout
+* ~/.sigmakee/ (program data cache)
+* ~/Programs/ (apache tomcat, Wordnet, E, Vampire)
+* ~/workspace/ (sigmakee, SigmaUtils, sigmaAntlr, sumo, TPTP4X, TPTP-ANTLR)
+
+## Running SigmaKEE
+Run to start tomcat:
+```bash
+startup.sh
+```
+
+Open url in a browser:
+```bash
+http://localhost:8080/sigma/login.jsp
+```
+
+Default Login Credentials:
+```bash
+admin
+admin
+```
+
+***
 
 # (Legacy) Running the SigmaKEE docker image on macOS
 
