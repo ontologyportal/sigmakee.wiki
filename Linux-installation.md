@@ -8,7 +8,7 @@ The SigmaKEE installer automatically installs prerequisites, configures Java, do
 
 run
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/scripts/installation/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/development/scripts/installation/install.sh | bash
 ```
 
 ## The installer will automatically:
