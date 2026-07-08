@@ -11,6 +11,19 @@ run
 curl -fsSL https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/scripts/installation/install.sh | bash
 ```
 
+The installer will automatically:
+
+* detect your operating system
+* install required packages
+* install/configure Java 21
+* clone/update required repositories
+* install Tomcat
+* install WordNet
+* install E Prover
+* install Vampire
+* configure SigmaKEE
+* build SigmaKEE
+* verify the installation
 
 ***
 
