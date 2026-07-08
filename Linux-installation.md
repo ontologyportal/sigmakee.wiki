@@ -2,7 +2,7 @@
 
 [Other ways to install Sigmakee](https://github.com/ontologyportal/sigmakee/wiki)
 
-## Recommended Installation
+# (Recommended) Curl Installation
 
 The SigmaKEE installer automatically installs prerequisites, configures Java, downloads dependencies, builds the project, and verifies the installation.
 
@@ -11,7 +11,7 @@ run
 curl -fsSL https://raw.githubusercontent.com/ontologyportal/sigmakee/refs/heads/master/scripts/installation/install.sh | bash
 ```
 
-The installer will automatically:
+## The installer will automatically:
 
 * detect your operating system
 * install required packages
@@ -25,10 +25,31 @@ The installer will automatically:
 * build SigmaKEE
 * verify the installation
 
+## Installation Layout
+* ~/.sigmakee/ (program data cache)
+* ~/Programs/ (apache tomcat, Wordnet, E, Vampire)
+* ~/workspace/ (sigmakee, SigmaUtils, sigmaAntlr, sumo, TPTP4X, TPTP-ANTLR)
+
+## Running SigmaKEE
+Run to start tomcat:
+```bash
+startup.sh
+```
+
+Open url in a browser:
+```bash
+http://localhost:8080/sigma/login.jsp
+```
+
+Default Login Credentials:
+```bash
+admin
+admin
+```
+
 ***
 
-
-## Legacy Manual install
+# Legacy Manual install
 The following steps are now legacy. The call to ant install above will perform these steps more efficiently, and also install Vampire.
 
 ```sh
